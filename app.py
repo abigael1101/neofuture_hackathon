@@ -99,3 +99,23 @@ def health():
         "service": "AI Resume Screener",
         "version": "1.1"
     })
+
+
+# Serve static files
+@app.route('/')
+def index():
+    return app.send_static_file('index.html')
+
+@app.route('/<path:path>')
+def static_files(path):
+    return app.send_static_file(path)
+
+
+if __name__ == '__main__':
+    print("🚀 Starting AI Resume Scanner...")
+    print("📱 Web interface available at: http://localhost:5000")
+    print("🔧 API endpoints:")
+    print("   POST /upload_resume - Upload and analyze resume")
+    print("   POST /match_resumes - Batch match resumes")
+    print("   GET /health - Health check")
+    app.run(debug=True, host='0.0.0.0', port=5000)
