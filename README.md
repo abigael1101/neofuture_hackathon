@@ -52,6 +52,46 @@ cd neofuture_hackathon
 pip install -r requirements.txt
 ```
 
+3. Run the application:
+```bash
+python app.py
+```
+
+4. Open your browser and go to `http://localhost:5000`
+
+## Web Interface
+
+The application includes a modern, responsive web interface with:
+
+- **File Upload**: Drag-and-drop resume upload (PDF, DOCX, TXT)
+- **Job Description Input**: Optional job description for matching
+- **Real-time Analysis**: Instant parsing and scoring results
+- **Visual Results**: Clean, organized display of extracted information
+- **Match Scoring**: Visual match percentage with level indicators
+- **Responsive Design**: Works on desktop and mobile devices
+
+## API Usage
+
+### Upload Resume
+```bash
+curl -X POST -F "file=@resume.pdf" -F "job_description=Python developer needed" http://localhost:5000/upload_resume
+```
+
+### Batch Matching
+```bash
+curl -X POST -H "Content-Type: application/json" \
+  -d '{"resumes": [...], "job_description": "..."}' \
+  http://localhost:5000/match_resumes
+```
+
+### Health Check
+```bash
+curl http://localhost:5000/health
+```
+```bash
+pip install -r requirements.txt
+```
+
 3. Download spaCy model:
 ```bash
 python -m spacy download en_core_web_sm
