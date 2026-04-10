@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Scanner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Resume Scanner</h1>
+            <p>Upload your resume and get instant analysis with job matching</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <form id="resumeForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="resumeFile">Resume File</label>
+                        <input type="file" id="resumeFile" name="file" accept=".pdf,.docx,.txt" required>
+                        <small>Supported formats: PDF, DOCX, TXT</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobDescription">Job Description (Optional)</label>
+                        <textarea id="jobDescription" name="job_description" rows="6"
+                            placeholder="Paste the job description here to get a match score..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span class="btn-text">Analyze Resume</span>
+                        <div class="spinner" id="spinner"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2>📊 Analysis Results</h2>
+
+                <div class="result-card" id="basicInfo">
+                    <h3>👤 Basic Information</h3>
+                    <div id="basicInfoContent"></div>
+                </div>
+
+                <div class="result-card" id="skillsCard">
+                    <h3>🛠️ Skills</h3>
+                    <div id="skillsContent"></div>
+                </div>
+
+                <div class="result-card" id="experienceCard">
+                    <h3>💼 Experience</h3>
+                    <div id="experienceContent"></div>
+                </div>
+
+                <div class="result-card" id="educationCard">
+                    <h3>🎓 Education</h3>
+                    <div id="educationContent"></div>
+                </div>
+
+                <div class="result-card" id="matchCard" style="display: none;">
+                    <h3>🎯 Job Match</h3>
+                    <div id="matchContent"></div>
+                </div>
+            </div>
+
+            <div class="error-message" id="errorMessage" style="display: none;">
+                <div class="error-content">
+                    <h3>❌ Error</h3>
+                    <p id="errorText"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by AI Resume Scanning Technology</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
