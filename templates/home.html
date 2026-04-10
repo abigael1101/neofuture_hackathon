@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoFuture Resume Matcher</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin: 0.5rem 0;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .feature-preview {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-preview img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-preview {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">🚀 NeoFuture</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/upload">Upload</a></li>
+            <li><a href="/results">Results</a></li>
+            <li><a href="/help">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h1 class="hero-title">Smart Resume Matching System</h1>
+        <p class="hero-subtitle">Match resumes with job descriptions using advanced AI-powered semantic analysis</p>
+        <a href="/upload" class="btn btn-secondary">Get Started</a>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-container">
+            <div class="stat-card">
+                <p>📄 Resumes Processed</p>
+                <h3 id="resume-count">0</h3>
+            </div>
+            <div class="stat-card">
+                <p>💼 Job Descriptions</p>
+                <h3 id="job-count">0</h3>
+            </div>
+            <div class="stat-card">
+                <p>✅ Matches Found</p>
+                <h3 id="match-count">0</h3>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <div class="card">
+                <h3>📤 Upload Resume</h3>
+                <p>Upload a resume for analysis and matching</p>
+                <a href="/upload" class="btn btn-primary btn-small">Upload</a>
+            </div>
+            <div class="card">
+                <h3>💼 Job Description</h3>
+                <p>Add a job description for matching</p>
+                <a href="/job-upload" class="btn btn-primary btn-small">Upload</a>
+            </div>
+            <div class="card">
+                <h3>📊 View Results</h3>
+                <p>Check matching results and scores</p>
+                <a href="/results" class="btn btn-primary btn-small">View</a>
+            </div>
+            <div class="card">
+                <h3>📈 Analytics</h3>
+                <p>Track statistics and insights</p>
+                <a href="/analytics" class="btn btn-primary btn-small">Analyze</a>
+            </div>
+        </div>
+
+        <div class="feature-preview">
+            <div>
+                <h2>How It Works</h2>
+                <p>Our system uses advanced semantic analysis and machine learning to match resumes with job descriptions:</p>
+                <ul style="margin: 1rem 0; padding-left: 1.5rem; line-height: 2;">
+                    <li>Parse and extract key skills from resumes</li>
+                    <li>Analyze job requirements and qualifications</li>
+                    <li>Calculate matching scores using semantic similarity</li>
+                    <li>Provide detailed match insights and recommendations</li>
+                </ul>
+            </div>
+            <div style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                🎯
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NeoFuture Resume Matcher. All rights reserved.</p>
+        <p>Powered by Advanced AI Technology</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

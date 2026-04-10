@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matching Results - NeoFuture Resume Matcher</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+    <style>
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .result-card:hover {
+            box-shadow: var(--shadow-heavy);
+            transform: translateY(-2px);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            background-color: var(--light-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-score {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .score-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .score-circle.high {
+            background-color: #d4edda;
+            color: var(--success-color);
+        }
+
+        .score-circle.medium {
+            background-color: #fff3cd;
+            color: var(--warning-color);
+        }
+
+        .score-circle.low {
+            background-color: #f8d7da;
+            color: var(--danger-color);
+        }
+
+        .result-body {
+            padding: 1.5rem;
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .result-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .match-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .detail-item {
+            background-color: var(--light-bg);
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-top: 0.5rem;
+        }
+
+        .matching-skills {
+            margin: 1rem 0;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background-color: #d4edda;
+            color: var(--success-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            margin: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .pagination button {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            background: white;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .pagination button.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .result-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filter-group {
+                width: 100%;
+            }
+
+            .filter-group select,
+            .filter-group input {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">🚀 NeoFuture</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/upload">Upload</a></li>
+            <li><a href="/results">Results</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 style="margin: 2rem 0;">Matching Results</h1>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="jobSelect">Select Job:</label>
+                <select id="jobSelect" onchange="filterResults()">
+                    <option value="">All Jobs</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="scoreFilter">Minimum Score:</label>
+                <input type="range" id="scoreFilter" min="0" max="100" value="0" onchange="filterResults()">
+                <span id="scoreValue">0</span>%
+            </div>
+            <div class="filter-group">
+                <input type="text" id="searchInput" placeholder="Search..." onkeyup="filterResults()">
+            </div>
+            <button class="btn btn-secondary" onclick="resetFilters()">Reset</button>
+        </div>
+
+        <div class="results-grid" id="resultsContainer">
+            <!-- Results will be loaded here -->
+        </div>
+
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be loaded here -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NeoFuture Resume Matcher. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/api-client.js"></script>
+    <script>
+        let allResults = [];
+        let currentPage = 1;
+        const resultsPerPage = 10;
+
+        function getScoreClass(score) {
+            if (score >= 80) return 'high';
+            if (score >= 60) return 'medium';
+            return 'low';
+        }
+
+        function renderResult(result) {
+            return `
+                <div class="result-card">
+                    <div class="result-header">
+                        <div>
+                            <div class="result-title">${result.resume_name}</div>
+                            <div class="result-meta">
+                                <span>📄 Resume</span>
+                                <span>💼 ${result.job_title}</span>
+                            </div>
+                        </div>
+                        <div class="result-score">
+                            <div class="score-circle ${getScoreClass(result.score)}">
+                                ${Math.round(result.score)}%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result-body">
+                        <div class="match-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Skills Match</div>
+                                <div class="detail-value">${result.skills_match}%</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Experience Match</div>
+                                <div class="detail-value">${result.experience_match}%</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Qualification Match</div>
+                                <div class="detail-value">${result.qualification_match}%</div>
+                            </div>
+                        </div>
+
+                        <div class="matching-skills">
+                            <strong>Matching Skills:</strong><br>
+                            ${result.matching_skills.map(skill => `<span class="skill-badge">${skill}</span>`).join('')}
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn btn-primary btn-small" onclick="viewDetails('${result.id}')">View Details</button>
+                            <button class="btn btn-secondary btn-small" onclick="downloadReport('${result.id}')">Download Report</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayResults() {
+            const start = (currentPage - 1) * resultsPerPage;
+            const end = start + resultsPerPage;
+            const pageResults = allResults.slice(start, end);
+
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = pageResults.map(renderResult).join('');
+
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(allResults.length / resultsPerPage);
+            const pagination = document.getElementById('pagination');
+            let html = '';
+
+            if (currentPage > 1) {
+                html += `<button onclick="changePage(${currentPage - 1})">← Previous</button>`;
+            }
+
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button ${i === currentPage ? 'class="active"' : ''} onclick="changePage(${i})">${i}</button>`;
+            }
+
+            if (currentPage < totalPages) {
+                html += `<button onclick="changePage(${currentPage + 1})">Next →</button>`;
+            }
+
+            pagination.innerHTML = html;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            displayResults();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterResults() {
+            const minScore = parseInt(document.getElementById('scoreFilter').value);
+            document.getElementById('scoreValue').textContent = minScore;
+
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const jobSelect = document.getElementById('jobSelect').value;
+
+            // Filter logic would go here
+            displayResults();
+        }
+
+        function resetFilters() {
+            document.getElementById('scoreFilter').value = 0;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('jobSelect').value = '';
+            currentPage = 1;
+            filterResults();
+        }
+
+        function viewDetails(resultId) {
+            window.location.href = `/result-details/${resultId}`;
+        }
+
+        function downloadReport(resultId) {
+            window.location.href = `/download-report/${resultId}`;
+        }
+
+        // Load initial results
+        document.addEventListener('DOMContentLoaded', () => {
+            // Fetch results from API
+            // For now, using mock data
+            allResults = [
+                {
+                    id: 1,
+                    resume_name: 'John Doe',
+                    job_title: 'Senior Developer',
+                    score: 85,
+                    skills_match: 90,
+                    experience_match: 85,
+                    qualification_match: 80,
+                    matching_skills: ['Python', 'JavaScript', 'React', 'Node.js']
+                },
+                {
+                    id: 2,
+                    resume_name: 'Jane Smith',
+                    job_title: 'Senior Developer',
+                    score: 72,
+                    skills_match: 75,
+                    experience_match: 70,
+                    qualification_match: 70,
+                    matching_skills: ['JavaScript', 'React']
+                }
+            ];
+            displayResults();
+        });
+    </script>
+</body>
+</html>

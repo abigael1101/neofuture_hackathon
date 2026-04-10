@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Details - NeoFuture Resume Matcher</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+    <style>
+        .detail-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+        }
+
+        .detail-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .detail-header-content h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        .detail-header-content p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+
+        .score-display {
+            text-align: center;
+        }
+
+        .score-big {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-match {
+            background-color: #d4edda;
+            color: var(--success-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .skill-missing {
+            background-color: #f8d7da;
+            color: var(--danger-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+        }
+
+        .comparison-row:nth-child(even) {
+            background-color: var(--light-bg);
+        }
+
+        .comparison-row header {
+            font-weight: 600;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .recommendation {
+            background-color: #fffbea;
+            border-left: 4px solid var(--warning-color);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 5px;
+        }
+
+        .recommendation-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .recommendation ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .recommendation li {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-header {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">🚀 NeoFuture</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/upload">Upload</a></li>
+            <li><a href="/results">Results</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="detail-container">
+            <div class="detail-header">
+                <div class="detail-header-content">
+                    <h1>John Doe</h1>
+                    <p>For: Senior Developer Position</p>
+                </div>
+                <div class="score-display">
+                    <div class="score-big" style="color: #4caf50;">85%</div>
+                    <div class="score-label">Match Score</div>
+                </div>
+            </div>
+
+            <div class="detail-grid">
+                <div class="detail-section">
+                    <div class="section-title">📄 Resume Information</div>
+                    <div class="detail-item">
+                        <div class="detail-label">Full Name</div>
+                        <div class="detail-value">John Doe</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Years of Experience</div>
+                        <div class="detail-value">8 years</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Education</div>
+                        <div class="detail-value">BS in Computer Science</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Location</div>
+                        <div class="detail-value">San Francisco, CA</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Skills</div>
+                        <div class="skill-list">
+                            <span class="skill-match">Python</span>
+                            <span class="skill-match">JavaScript</span>
+                            <span class="skill-match">React</span>
+                            <span class="skill-match">Node.js</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="section-title">💼 Job Requirements</div>
+                    <div class="detail-item">
+                        <div class="detail-label">Job Title</div>
+                        <div class="detail-value">Senior Developer</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Company</div>
+                        <div class="detail-value">Tech Company Inc.</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Required Experience</div>
+                        <div class="detail-value">5+ years</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Location</div>
+                        <div class="detail-value">San Francisco, CA</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Required Skills</div>
+                        <div class="skill-list">
+                            <span class="skill-match">Python</span>
+                            <span class="skill-match">JavaScript</span>
+                            <span class="skill-match">React</span>
+                            <span class="skill-missing">Go</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <div class="section-title">🎯 Detailed Breakdown</div>
+                <div class="comparison-table">
+                    <div class="comparison-row" style="font-weight: 600; background-color: var(--primary-color); color: white;">
+                        <div>Criteria</div>
+                        <div>Resume</div>
+                        <div>Score</div>
+                    </div>
+                    <div class="comparison-row">
+                        <div>Skills Match</div>
+                        <div>Python, JavaScript, React, Node.js</div>
+                        <div><strong style="color: var(--success-color);">90%</strong></div>
+                    </div>
+                    <div class="comparison-row">
+                        <div>Experience Level</div>
+                        <div>8 years (Requirement: 5+)</div>
+                        <div><strong style="color: var(--success-color);">85%</strong></div>
+                    </div>
+                    <div class="comparison-row">
+                        <div>Education</div>
+                        <div>BS in Computer Science</div>
+                        <div><strong style="color: var(--success-color);">80%</strong></div>
+                    </div>
+                    <div class="comparison-row">
+                        <div>Location Match</div>
+                        <div>San Francisco, CA</div>
+                        <div><strong style="color: var(--success-color);">100%</strong></div>
+                    </div>
+                </div>
+
+                <div class="recommendation">
+                    <div class="recommendation-title">💡 Recommendations</div>
+                    <ul>
+                        <li><strong>Strong Match:</strong> This candidate has excellent skills match with 90% alignment</li>
+                        <li><strong>Experience:</strong> Exceeds requirement with 8 years of relevant experience</li>
+                        <li><strong>Consider:</strong> The candidate doesn't have Go experience, but this is manageable given strong foundation</li>
+                        <li><strong>Action:</strong> Schedule an interview to discuss Go adoption and other specific requirements</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="scheduleInterview()">📅 Schedule Interview</button>
+                <button class="btn btn-secondary" onclick="downloadDetails()">📥 Download Details</button>
+                <button class="btn btn-primary" onclick="contactCandidate()">✉️ Contact Candidate</button>
+                <button class="btn btn-secondary" onclick="goBack()">← Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NeoFuture Resume Matcher. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        function scheduleInterview() {
+            showAlert('Interview scheduled successfully!', 'success');
+        }
+
+        function downloadDetails() {
+            showAlert('Downloading match details...', 'info');
+        }
+
+        function contactCandidate() {
+            showAlert('Opening contact form...', 'info');
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+</html>

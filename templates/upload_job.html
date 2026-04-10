@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Job Description - NeoFuture Resume Matcher</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+    <style>
+        .job-upload-container {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .form-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tag button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0;
+        }
+
+        .requirement-item {
+            background-color: var(--light-bg);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .requirement-item button {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">🚀 NeoFuture</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/upload">Upload</a></li>
+            <li><a href="/results">Results</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; margin: 2rem 0;">Add Job Description</h1>
+
+        <div class="job-upload-container">
+            <form id="jobForm" action="/upload_job" method="POST">
+                <div class="form-section">
+                    <h2>Job Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title *</label>
+                            <input type="text" id="jobTitle" name="job_title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company *</label>
+                            <input type="text" id="company" name="company" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Job Description *</label>
+                        <textarea id="description" name="description" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Requirements</h2>
+                    <div class="form-group">
+                        <label>Add Skills (Press Enter to add)</label>
+                        <div class="form-grid">
+                            <input type="text" id="skillInput" placeholder="e.g., Python, JavaScript">
+                        </div>
+                        <div class="skills-list" id="skillsList"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experience">Experience Required (Years) *</label>
+                        <input type="number" id="experience" name="experience" required min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="qualifications">Qualifications</label>
+                        <textarea id="qualifications" name="qualifications" placeholder="List key qualifications"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Additional Details</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="salary">Salary Range</label>
+                            <input type="text" id="salary" name="salary" placeholder="e.g., 50k - 80k">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobType">Job Type *</label>
+                            <select id="jobType" name="job_type" required>
+                                <option value="">Select Job Type</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Job Description</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NeoFuture Resume Matcher. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/form-handler.js"></script>
+    <script>
+        let skills = [];
+
+        const skillInput = document.getElementById('skillInput');
+        skillInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const skill = skillInput.value.trim();
+                if (skill) {
+                    skills.push(skill);
+                    skillInput.value = '';
+                    renderSkills();
+                }
+            }
+        });
+
+        function renderSkills() {
+            const skillsList = document.getElementById('skillsList');
+            skillsList.innerHTML = skills.map((skill, index) => `
+                <div class="skill-tag">
+                    ${skill}
+                    <button type="button" onclick="removeSkill(${index})">×</button>
+                </div>
+            `).join('');
+        }
+
+        function removeSkill(index) {
+            skills.splice(index, 1);
+            renderSkills();
+        }
+
+        document.getElementById('jobForm').addEventListener('submit', (e) => {
+            const formData = new FormData(e.target);
+            formData.append('skills', JSON.stringify(skills));
+        });
+
+        new FormValidator('#jobForm');
+    </script>
+</body>
+</html>

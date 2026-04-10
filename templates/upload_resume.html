@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - NeoFuture Resume Matcher</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+    <style>
+        .upload-container {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: rgba(102, 126, 234, 0.05);
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-color);
+            background-color: rgba(240, 147, 251, 0.1);
+        }
+
+        .upload-area.drag-over {
+            border-color: var(--accent-color);
+            background-color: rgba(240, 147, 251, 0.2);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .step {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            margin: 0.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .file-list {
+            margin-top: 2rem;
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .file-item:last-child {
+            border-bottom: none;
+        }
+
+        .file-item-info {
+            flex: 1;
+        }
+
+        .file-item-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .file-item-size {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .processing-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.success {
+            background-color: var(--success-color);
+            animation: none;
+        }
+
+        .status-dot.error {
+            background-color: var(--danger-color);
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">🚀 NeoFuture</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/upload">Upload</a></li>
+            <li><a href="/results">Results</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; margin: 2rem 0;">Upload Your Resume</h1>
+
+        <div class="upload-container">
+            <div class="card">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drop your resume here</h3>
+                    <p>or click to select a file</p>
+                    <input type="file" class="file-input" id="fileInput" accept=".pdf,.txt,.doc,.docx">
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 1rem;">
+                        Supported formats: PDF, TXT, DOC, DOCX (Max 5MB)
+                    </p>
+                </div>
+
+                <div class="file-name-display" style="margin-top: 1rem; text-align: center; color: var(--primary-color); font-weight: 600;"></div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="submitResume()">
+                    Process Resume
+                </button>
+            </div>
+
+            <h2 style="margin-top: 2rem; margin-bottom: 1rem;">How to Upload</h2>
+            <div class="upload-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <p><strong>Select</strong> your resume file</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <p><strong>Upload</strong> the document</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <p><strong>Match</strong> with jobs</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <p><strong>View</strong> results</p>
+                </div>
+            </div>
+
+            <div class="file-list hidden" id="fileList">
+                <h3>Uploaded Files</h3>
+                <div id="fileItems"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NeoFuture Resume Matcher. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/form-handler.js"></script>
+    <script>
+        const uploadArea = new ResumeUploadHandler('#uploadArea', '#fileInput');
+
+        function submitResume() {
+            const file = document.getElementById('fileInput').files[0];
+            if (!file) {
+                showAlert('Please select a resume file', 'warning');
+                return;
+            }
+
+            uploadArea.uploadFile(file);
+        }
+
+        // Click to select file
+        document.getElementById('uploadArea').addEventListener('click', () => {
+            document.getElementById('fileInput').click();
+        });
+    </script>
+</body>
+</html>

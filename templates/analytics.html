@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - NeoFuture Resume Matcher</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+    <style>
+        .analytics-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-item {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            padding: 0.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .analytics-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .analytics-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .stat-group {
+            margin-bottom: 2rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .progress-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar-container {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 8px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            transition: width 0.3s;
+        }
+
+        .top-list {
+            list-style: none;
+        }
+
+        .top-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .top-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .top-list-rank {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        .export-btn {
+            margin-top: 2rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .trend-up {
+            color: var(--success-color);
+        }
+
+        .trend-down {
+            color: var(--danger-color);
+        }
+
+        @media (max-width: 768px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analytics-filters {
+                flex-direction: column;
+            }
+
+            .filter-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">🚀 NeoFuture</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/upload">Upload</a></li>
+            <li><a href="/results">Results</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 style="margin: 2rem 0;">Analytics & Insights</h1>
+
+        <div class="analytics-filters">
+            <div class="filter-item">
+                <label>Date Range:</label>
+                <input type="date" id="startDate">
+                <span>to</span>
+                <input type="date" id="endDate">
+            </div>
+            <div class="filter-item">
+                <label>Job Title:</label>
+                <select id="jobFilter">
+                    <option value="">All Jobs</option>
+                </select>
+            </div>
+            <button class="btn btn-secondary" onclick="applyFilters()">Apply Filters</button>
+            <button class="btn btn-primary" onclick="exportReport()">📥 Export Report</button>
+        </div>
+
+        <div class="analytics-grid">
+            <div class="analytics-card">
+                <div class="analytics-title">📊 Overall Statistics</div>
+                <div class="stat-group">
+                    <div class="stat-row">
+                        <span class="stat-label">Total Resumes</span>
+                        <span class="stat-value">245</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Total Jobs</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Total Matches</span>
+                        <span class="stat-value">1,204</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Avg Match Score</span>
+                        <span class="stat-value">72%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Success Rate</span>
+                        <span class="stat-value">68% <span class="trend-up">↑ 5%</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-title">🎯 Quality Metrics</div>
+                <div class="stat-group">
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>High Quality Matches (80%+)</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 45%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Medium Quality Matches (60-80%)</span>
+                            <span>38%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 38%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Low Quality Matches (&lt;60%)</span>
+                            <span>17%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 17%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-title">⭐ Top Matching Jobs</div>
+                <ul class="top-list">
+                    <li class="top-list-item">
+                        <span><span class="top-list-rank">1</span>Senior Developer</span>
+                        <span>152 matches</span>
+                    </li>
+                    <li class="top-list-item">
+                        <span><span class="top-list-rank">2</span>Product Manager</span>
+                        <span>98 matches</span>
+                    </li>
+                    <li class="top-list-item">
+                        <span><span class="top-list-rank">3</span>Data Scientist</span>
+                        <span>87 matches</span>
+                    </li>
+                    <li class="top-list-item">
+                        <span><span class="top-list-rank">4</span>UX Designer</span>
+                        <span>76 matches</span>
+                    </li>
+                    <li class="top-list-item">
+                        <span><span class="top-list-rank">5</span>DevOps Engineer</span>
+                        <span>65 matches</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="analytics-title">📈 Matches Over Time</div>
+            <canvas id="matchesChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <div class="analytics-title">🔍 Score Distribution by Job</div>
+            <canvas id="distributionChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <div class="analytics-title">💼 Skills Demand</div>
+            <canvas id="skillsChart" width="400" height="200"></canvas>
+        </div>
+
+        <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: var(--shadow); margin: 2rem 0;">
+            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">📋 Detailed Report</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Resumes Processed</th>
+                        <th>High Quality Matches</th>
+                        <th>Avg Score</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Senior Developer</td>
+                        <td>156</td>
+                        <td>68</td>
+                        <td>78%</td>
+                        <td><a href="#" class="btn btn-primary btn-small">View</a></td>
+                    </tr>
+                    <tr>
+                        <td>Product Manager</td>
+                        <td>98</td>
+                        <td>42</td>
+                        <td>71%</td>
+                        <td><a href="#" class="btn btn-primary btn-small">View</a></td>
+                    </tr>
+                    <tr>
+                        <td>Data Scientist</td>
+                        <td>87</td>
+                        <td>38</td>
+                        <td>75%</td>
+                        <td><a href="#" class="btn btn-primary btn-small">View</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NeoFuture Resume Matcher. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/charts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Draw matches over time chart
+            chartManager.createLineChart('matchesChart', {
+                labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                values: [45, 52, 58, 65, 72, 85]
+            });
+
+            // Draw distribution chart
+            chartManager.createBarChart('distributionChart', {
+                labels: ['Senior Dev', 'Product Mgr', 'Data Scientist', 'UX Designer'],
+                values: [78, 71, 75, 68],
+                colors: ['#667eea', '#764ba2', '#f093fb', '#4caf50']
+            });
+
+            // Draw skills chart
+            chartManager.createBarChart('skillsChart', {
+                labels: ['Python', 'JavaScript', 'React', 'SQL', 'Java', 'AWS'],
+                values: [145, 132, 128, 115, 98, 87],
+                colors: ['#667eea', '#764ba2', '#f093fb', '#4caf50', '#ff6b6b', '#ffc107']
+            });
+        });
+
+        function applyFilters() {
+            showAlert('Filters applied!', 'success');
+        }
+
+        function exportReport() {
+            showAlert('Generating report...', 'info');
+            // Simulate download
+            setTimeout(() => {
+                showAlert('Report downloaded successfully!', 'success');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

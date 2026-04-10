@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Documentation - NeoFuture Resume Matcher</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/responsive.css">
+    <style>
+        .help-container {
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+
+        .help-search {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .help-search input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        .help-search input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .faq-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--primary-color);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.active {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: var(--light-bg);
+            border-radius: 5px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .help-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .help-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .help-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .help-card-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .help-card-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .contact-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-link {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .help-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/" class="logo">🚀 NeoFuture</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/upload">Upload</a></li>
+            <li><a href="/results">Results</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 style="text-align: center; margin: 2rem 0;">Help & Documentation</h1>
+
+        <div class="help-container">
+            <div class="help-search">
+                <input type="text" id="searchHelp" placeholder="Search for help articles...">
+            </div>
+
+            <div class="help-grid">
+                <div class="help-card">
+                    <div class="help-card-icon">📤</div>
+                    <div class="help-card-title">Getting Started</div>
+                    <div class="help-card-text">Learn how to upload resumes and job descriptions</div>
+                </div>
+                <div class="help-card">
+                    <div class="help-card-icon">🎯</div>
+                    <div class="help-card-title">Matching System</div>
+                    <div class="help-card-text">Understand how our matching algorithm works</div>
+                </div>
+                <div class="help-card">
+                    <div class="help-card-icon">📊</div>
+                    <div class="help-card-title">Understanding Results</div>
+                    <div class="help-card-text">Learn how to interpret matching results and scores</div>
+                </div>
+                <div class="help-card">
+                    <div class="help-card-icon">📈</div>
+                    <div class="help-card-title">Analytics Dashboard</div>
+                    <div class="help-card-text">Get insights from your matching analytics</div>
+                </div>
+                <div class="help-card">
+                    <div class="help-card-icon">💡</div>
+                    <div class="help-card-title">Best Practices</div>
+                    <div class="help-card-text">Tips for getting the best matching results</div>
+                </div>
+                <div class="help-card">
+                    <div class="help-card-icon">🔧</div>
+                    <div class="help-card-title">Troubleshooting</div>
+                    <div class="help-card-text">Common issues and solutions</div>
+                </div>
+            </div>
+
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What file formats are supported for resume uploads?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        We support PDF, TXT, DOC, and DOCX formats. Maximum file size is 5MB. Make sure your document is properly formatted and readable.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How does the matching algorithm work?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Our system uses advanced semantic analysis and machine learning to analyze both resumes and job descriptions. It extracts key skills, experiences, and qualifications, then calculates similarity scores based on semantic meaning rather than just keyword matching.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What does the match score mean?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        The match score ranges from 0-100% and represents the overall compatibility between a resume and a job description. Scores above 80% indicate a strong match, 60-80% indicates a good match, and below 60% requires closer review.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Can I download reports?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can download detailed reports in PDF format from the results page. Reports include match scores, skill analysis, and recommendations.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How often is data updated?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        The system processes uploads immediately and updates analytics in real-time. Dashboard metrics are refreshed every 5 minutes.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is my data secure?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, all data is encrypted end-to-end and stored securely. We comply with GDPR and other privacy regulations. Your data is never shared with third parties.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>What if I have technical issues?</span>
+                        <span class="faq-toggle">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Try clearing your browser cache and cookies first. If the issue persists, contact our support team through the contact form below or email support@neofuture.com.
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <h3>Need More Help?</h3>
+                <p>Can't find what you're looking for? Our support team is here to help!</p>
+                <div class="contact-links">
+                    <a href="mailto:support@neofuture.com" class="contact-link">📧 Email Support</a>
+                    <a href="#" class="contact-link">💬 Live Chat</a>
+                    <a href="#" class="contact-link">📞 Call Us</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 NeoFuture Resume Matcher. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer.active').forEach(a => {
+                if (a !== answer) {
+                    a.classList.remove('active');
+                    a.previousElementSibling.querySelector('.faq-toggle').classList.remove('active');
+                }
+            });
+
+            answer.classList.toggle('active');
+            toggle.classList.toggle('active');
+        }
+
+        // Search functionality
+        document.getElementById('searchHelp').addEventListener('keyup', (e) => {
+            const searchText = e.target.value.toLowerCase();
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(searchText) ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
