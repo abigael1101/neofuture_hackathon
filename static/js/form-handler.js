@@ -1,4 +1,4 @@
-// ===== Form Handler ===== 
+// ===== Form Handler =====
 
 class FormValidator {
     constructor(formSelector) {
@@ -52,16 +52,16 @@ class FormValidator {
     setFieldError(field, message) {
         const name = field.getAttribute('name');
         this.errors[name] = message;
-        
+
         field.classList.add('field-error');
         let errorDiv = field.nextElementSibling;
-        
+
         if (!errorDiv || !errorDiv.classList.contains('error-message')) {
             errorDiv = document.createElement('div');
             errorDiv.className = 'error-message';
             field.insertAdjacentElement('afterend', errorDiv);
         }
-        
+
         errorDiv.textContent = message;
     }
 
@@ -69,7 +69,7 @@ class FormValidator {
         const name = field.getAttribute('name');
         delete this.errors[name];
         field.classList.remove('field-error');
-        
+
         const errorDiv = field.nextElementSibling;
         if (errorDiv && errorDiv.classList.contains('error-message')) {
             errorDiv.remove();
@@ -78,7 +78,7 @@ class FormValidator {
 
     handleSubmit(e) {
         e.preventDefault();
-        
+
         const fields = this.form.querySelectorAll('input, textarea');
         let isValid = true;
 
@@ -176,7 +176,7 @@ class ResumeUploadHandler {
         e.preventDefault();
         e.stopPropagation();
         this.uploadArea.classList.remove('drag-over');
-        
+
         const files = e.dataTransfer.files;
         this.processFiles(files);
     }

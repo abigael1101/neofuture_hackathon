@@ -1,4 +1,4 @@
-// ===== API Client ===== 
+// ===== API Client =====
 
 class APIClient {
     constructor(baseURL = '/api') {
@@ -21,7 +21,7 @@ class APIClient {
 
         try {
             const response = await fetch(url, config);
-            
+
             if (!response.ok) {
                 if (response.status === 401) {
                     window.location.href = '/login';

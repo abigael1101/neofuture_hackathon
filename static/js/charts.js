@@ -1,4 +1,4 @@
-// ===== Chart Utilities ===== 
+// ===== Chart Utilities =====
 
 class ChartManager {
     constructor() {
@@ -68,7 +68,7 @@ class ChartManager {
 
         // Get max value
         const maxValue = Math.max(...data.values);
-        
+
         // Draw bars
         const barWidth = chartWidth / data.values.length;
         data.values.forEach((value, index) => {
